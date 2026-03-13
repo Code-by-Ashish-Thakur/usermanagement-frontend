@@ -7,17 +7,18 @@ const Details = () => {
     const { id } = useParams();
     const history = useHistory();
 
-    const getdata = async () => {
-        try {
-            const res = await fetch(`/induser/${id}`);
-            const data = await res.json();
-            if (data && data[0]) setUser(data[0]);
-        } catch (err) {
-            console.error("Error:", err);
-        }
-    };
-
-    useEffect(() => { getdata(); }, []);
+    useEffect(() => {
+        const getdata = async () => {
+            try {
+                const res = await fetch(`/induser/${id}`);
+                const data = await res.json();
+                if (data && data[0]) setUser(data[0]);
+            } catch (err) {
+                console.error("Error:", err);
+            }
+        };
+        getdata();
+    }, [id]);
 
     const deleteuser = async () => {
         try {
